@@ -1,0 +1,47 @@
+services:
+  app:
+    build: .
+    container_name: villabooking-app
+    ports:
+      - "8085:8085"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - SERVER_PORT=8085
+      - GLOBAL_PATH=/airline
+      - DB_URL=jdbc:postgresql://db-postgre:5432/villadb
+      - DB_USERNAME=neondb_owner
+      - DB_PASSWORD=npg_OIVC9L6mTRFP
+    depends_on:
+      db-postgre:
+        condition: service_healthy
+    networks:
+      - villa-network
+
+  # PostgreSQL
+  db-postgre:
+    image: postgres:16-alpine
+    container_name: db-postgre
+    environment:
+      POSTGRES_DB: villadb
+      POSTGRES_USER: neondb_owner
+      POSTGRES_PASSWORD: npg_OIVC9L6mTRFP
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U neondb_owner -d villadb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - villa-network
+
+networks:
+  villa-network:
+    driver: bridge
+
+
+volumes:
+  pgdata:
+

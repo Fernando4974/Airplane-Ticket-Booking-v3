@@ -1,0 +1,76 @@
+HELP.md
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+
+#####
+########
+####
+
+### Java / Spring Boot ###
+*.class
+*.jar
+*.war
+*.ear
+/target/
+/build/
+.gradle/
+
+
+### Docker ###
+# NO subir los datos de la base de datos de Docker
+pgdata/
+mongo_data/
+.docker/
+
+### IDEs (VS Code / IntelliJ) ###
+.idea/
+.settings/
+.project/
+.classpath/
+*.sublime-project
+*.sublime-workspace
+
+### Sistema / Logs ###
+.DS_Store
+Thumbs.db
+logs/
+*.log
+temp/
+
+### Sensible (Variables de entorno) ###
+.env
